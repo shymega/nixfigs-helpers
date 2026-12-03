@@ -74,7 +74,7 @@
     };
   };
   inputs = {
-    nixpkgs.url = "https://flakehub.com/f/NixOS/nixpkgs/*";
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
     flake-compat = {
       url = "github:edolstra/flake-compat";
       flake = false;
