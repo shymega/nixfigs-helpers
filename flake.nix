@@ -74,7 +74,13 @@
     };
   };
   inputs = {
-    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.11";
+    nixfigs-pkgs = {
+      url = "github:shymega/nixfigs-pkgs";
+      # Break the nixfigs-pkgs -> nixfigs-helpers cycle by pointing it
+      # back at this flake.
+      inputs.nixfigs-helpers.follows = "";
+    };
+    nixpkgs.follows = "nixfigs-pkgs/nixpkgs";
     flake-compat = {
       url = "github:edolstra/flake-compat";
       flake = false;
